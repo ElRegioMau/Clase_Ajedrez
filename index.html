@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Notación Algebraica en Ajedrez</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f4f4;
+text-align:center;
+margin:0;
+padding:0;
+}
+
+.slide{
+display:none;
+padding:60px;
+}
+
+.active{
+display:block;
+}
+
+h1{
+color:#222;
+}
+
+h2{
+color:#444;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+font-size:20px;
+margin-top:20px;
+}
+
+td,th{
+border:1px solid black;
+padding:8px 12px;
+}
+
+.controls{
+position:fixed;
+bottom:20px;
+width:100%;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin:5px;
+cursor:pointer;
+}
+
+.logo{
+width:220px;
+margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- Slide 1 -->
+<div class="slide active">
+
+<img src="escudo.jpeg" class="logo">
+
+<h1>Taller de Ajedrez</h1>
+<h2>Notación Algebraica</h2>
+
+<p>Club de Ajedrez</p>
+<p>Tecnológico de Nuevo León</p>
+
+<p>Aprende a escribir las jugadas como los jugadores profesionales.</p>
+
+</div>
+
+
+<!-- Slide 2 -->
+<div class="slide">
+
+<h1>El tablero como coordenadas</h1>
+
+<p>El tablero funciona como un sistema de coordenadas.</p>
+
+<table>
+
+<tr>
+<th>Columnas</th>
+<td>a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>h</td>
+</tr>
+
+<tr>
+<th>Filas</th>
+<td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+</tr>
+
+</table>
+
+<p>Ejemplo: e4 significa columna e, fila 4.</p>
+
+</div>
+
+
+<!-- Slide 3 -->
+<div class="slide">
+
+<h1>Cómo escribir una jugada</h1>
+
+<p>Regla general:</p>
+
+<h2>Pieza + Casilla destino</h2>
+
+<table>
+
+<tr>
+<th>Pieza</th>
+<th>Letra</th>
+</tr>
+
+<tr>
+<td>Rey</td>
+<td>K</td>
+</tr>
+
+<tr>
+<td>Dama</td>
+<td>Q</td>
+</tr>
+
+<tr>
+<td>Torre</td>
+<td>R</td>
+</tr>
+
+<tr>
+<td>Alfil</td>
+<td>B</td>
+</tr>
+
+<tr>
+<td>Caballo</td>
+<td>N</td>
+</tr>
+
+<tr>
+<td>Peón</td>
+<td>(sin letra)</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- Slide 4 -->
+<div class="slide">
+
+<h1>Ejemplos de jugadas</h1>
+
+<table>
+
+<tr>
+<th>Movimiento</th>
+<th>Notación</th>
+</tr>
+
+<tr>
+<td>Peón a e4</td>
+<td>e4</td>
+</tr>
+
+<tr>
+<td>Caballo a f3</td>
+<td>Nf3</td>
+</tr>
+
+<tr>
+<td>Alfil a c4</td>
+<td>Bc4</td>
+</tr>
+
+<tr>
+<td>Torre a e1</td>
+<td>Re1</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- Slide 5 -->
+<div class="slide">
+
+<h1>Capturas</h1>
+
+<p>Se utiliza la letra <b>x</b></p>
+
+<table>
+
+<tr>
+<th>Jugada</th>
+<th>Notación</th>
+</tr>
+
+<tr>
+<td>Caballo captura en e5</td>
+<td>Nxe5</td>
+</tr>
+
+<tr>
+<td>Alfil captura en f7</td>
+<td>Bxf7</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- Slide 6 -->
+<div class="slide">
+
+<h1>Jaque y Jaque Mate</h1>
+
+<table>
+
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+
+<tr>
+<td>+</td>
+<td>Jaque</td>
+</tr>
+
+<tr>
+<td>#</td>
+<td>Jaque Mate</td>
+</tr>
+
+</table>
+
+<p>Ejemplos:</p>
+
+<p><b>Qh5+</b></p>
+<p><b>Qxf7#</b></p>
+
+</div>
+
+
+<!-- Slide 7 -->
+<div class="slide">
+
+<h1>Enroque</h1>
+
+<table>
+
+<tr>
+<th>Movimiento</th>
+<th>Notación</th>
+</tr>
+
+<tr>
+<td>Enroque corto</td>
+<td>O-O</td>
+</tr>
+
+<tr>
+<td>Enroque largo</td>
+<td>O-O-O</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- Slide 8 -->
+<div class="slide">
+
+<h1>Ejemplo de partida</h1>
+
+<p>Reproduce esta mini partida:</p>
+
+<p>1. e4 e5</p>
+<p>2. Nf3 Nc6</p>
+<p>3. Bc4 Bc5</p>
+<p>4. Qh5 Nf6</p>
+<p>5. Qxf7#</p>
+
+<p><b>Mate del Pastor</b></p>
+
+</div>
+
+
+<!-- Slide 9 -->
+<div class="slide">
+
+<h1>Ejercicio</h1>
+
+<p>Escribe la notación de estas jugadas:</p>
+
+<p>1️⃣ Caballo a f3</p>
+<p>2️⃣ Peón a d4</p>
+<p>3️⃣ Alfil captura en c4</p>
+
+<br>
+
+<p><b>Respuestas</b></p>
+
+<p>Nf3</p>
+<p>d4</p>
+<p>Bxc4</p>
+
+</div>
+
+
+<!-- Slide 10 -->
+<div class="slide">
+
+<h1>Fin de la presentación</h1>
+
+<p>Ahora intenta anotar una partida completa.</p>
+
+<p>¡Listo para jugar!</p>
+
+</div>
+
+
+
+<div class="controls">
+<button onclick="prevSlide()">Anterior</button>
+<button onclick="nextSlide()">Siguiente</button>
+</div>
+
+
+<script>
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(n){
+
+slides[currentSlide].classList.remove("active");
+
+currentSlide = (n + slides.length) % slides.length;
+
+slides[currentSlide].classList.add("active");
+
+}
+
+function nextSlide(){
+showSlide(currentSlide + 1);
+}
+
+function prevSlide(){
+showSlide(currentSlide - 1);
+}
+
+</script>
+
+
+</body>
+</html>
