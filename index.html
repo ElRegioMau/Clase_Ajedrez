@@ -1,376 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
-<meta charset="UTF-8">
-<title>Notación Algebraica en Ajedrez</title>
-
-<style>
-
-body{
-font-family: Arial, sans-serif;
-background:#f4f4f4;
-text-align:center;
-margin:0;
-padding:0;
-}
-
-.slide{
-display:none;
-padding:60px;
-}
-
-.active{
-display:block;
-}
-
-h1{
-color:#222;
-}
-
-h2{
-color:#444;
-}
-
-table{
-margin:auto;
-border-collapse:collapse;
-font-size:20px;
-margin-top:20px;
-}
-
-td,th{
-border:1px solid black;
-padding:8px 12px;
-}
-
-.controls{
-position:fixed;
-bottom:20px;
-width:100%;
-}
-
-button{
-padding:10px 20px;
-font-size:18px;
-margin:5px;
-cursor:pointer;
-}
-
-.logo{
-width:220px;
-margin-bottom:20px;
-}
-
-</style>
-
-</head>
-
-<body>
-
-
-<!-- Slide 1 -->
-<div class="slide active">
-
-<img src="escudo.jpeg" class="logo">
-
-<h1>Taller de Ajedrez</h1>
-<h2>Notación Algebraica</h2>
-
-<p>Club de Ajedrez</p>
-<p>Tecnológico de Nuevo León</p>
-
-<p>Aprende a escribir las jugadas como los jugadores profesionales.</p>
-
-</div>
-
-
-<!-- Slide 2 -->
-<div class="slide">
-
-<h1>El tablero como coordenadas</h1>
-
-<p>El tablero funciona como un sistema de coordenadas.</p>
-
-<table>
-
-<tr>
-<th>Columnas</th>
-<td>a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>h</td>
-</tr>
-
-<tr>
-<th>Filas</th>
-<td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
-</tr>
-
-</table>
-
-<p>Ejemplo: e4 significa columna e, fila 4.</p>
-
-</div>
-
-
-<!-- Slide 3 -->
-<div class="slide">
-
-<h1>Cómo escribir una jugada</h1>
-
-<p>Regla general:</p>
-
-<h2>Pieza + Casilla destino</h2>
-
-<table>
-
-<tr>
-<th>Pieza</th>
-<th>Letra</th>
-</tr>
-
-<tr>
-<td>Rey</td>
-<td>K</td>
-</tr>
-
-<tr>
-<td>Dama</td>
-<td>Q</td>
-</tr>
-
-<tr>
-<td>Torre</td>
-<td>R</td>
-</tr>
-
-<tr>
-<td>Alfil</td>
-<td>B</td>
-</tr>
-
-<tr>
-<td>Caballo</td>
-<td>N</td>
-</tr>
-
-<tr>
-<td>Peón</td>
-<td>(sin letra)</td>
-</tr>
-
-</table>
-
-</div>
-
-
-<!-- Slide 4 -->
-<div class="slide">
-
-<h1>Ejemplos de jugadas</h1>
-
-<table>
-
-<tr>
-<th>Movimiento</th>
-<th>Notación</th>
-</tr>
-
-<tr>
-<td>Peón a e4</td>
-<td>e4</td>
-</tr>
-
-<tr>
-<td>Caballo a f3</td>
-<td>Nf3</td>
-</tr>
-
-<tr>
-<td>Alfil a c4</td>
-<td>Bc4</td>
-</tr>
-
-<tr>
-<td>Torre a e1</td>
-<td>Re1</td>
-</tr>
-
-</table>
-
-</div>
-
-
-<!-- Slide 5 -->
-<div class="slide">
-
-<h1>Capturas</h1>
-
-<p>Se utiliza la letra <b>x</b></p>
-
-<table>
-
-<tr>
-<th>Jugada</th>
-<th>Notación</th>
-</tr>
-
-<tr>
-<td>Caballo captura en e5</td>
-<td>Nxe5</td>
-</tr>
-
-<tr>
-<td>Alfil captura en f7</td>
-<td>Bxf7</td>
-</tr>
-
-</table>
-
-</div>
-
-
-<!-- Slide 6 -->
-<div class="slide">
-
-<h1>Jaque y Jaque Mate</h1>
-
-<table>
-
-<tr>
-<th>Símbolo</th>
-<th>Significado</th>
-</tr>
-
-<tr>
-<td>+</td>
-<td>Jaque</td>
-</tr>
-
-<tr>
-<td>#</td>
-<td>Jaque Mate</td>
-</tr>
-
-</table>
-
-<p>Ejemplos:</p>
-
-<p><b>Qh5+</b></p>
-<p><b>Qxf7#</b></p>
-
-</div>
-
-
-<!-- Slide 7 -->
-<div class="slide">
-
-<h1>Enroque</h1>
-
-<table>
-
-<tr>
-<th>Movimiento</th>
-<th>Notación</th>
-</tr>
-
-<tr>
-<td>Enroque corto</td>
-<td>O-O</td>
-</tr>
-
-<tr>
-<td>Enroque largo</td>
-<td>O-O-O</td>
-</tr>
-
-</table>
-
-</div>
-
-
-<!-- Slide 8 -->
-<div class="slide">
-
-<h1>Ejemplo de partida</h1>
-
-<p>Reproduce esta mini partida:</p>
-
-<p>1. e4 e5</p>
-<p>2. Nf3 Nc6</p>
-<p>3. Bc4 Bc5</p>
-<p>4. Qh5 Nf6</p>
-<p>5. Qxf7#</p>
-
-<p><b>Mate del Pastor</b></p>
-
-</div>
-
-
-<!-- Slide 9 -->
-<div class="slide">
-
-<h1>Ejercicio</h1>
-
-<p>Escribe la notación de estas jugadas:</p>
-
-<p>1️⃣ Caballo a f3</p>
-<p>2️⃣ Peón a d4</p>
-<p>3️⃣ Alfil captura en c4</p>
-
-<br>
-
-<p><b>Respuestas</b></p>
-
-<p>Nf3</p>
-<p>d4</p>
-<p>Bxc4</p>
-
-</div>
-
-
-<!-- Slide 10 -->
-<div class="slide">
-
-<h1>Fin de la presentación</h1>
-
-<p>Ahora intenta anotar una partida completa.</p>
-
-<p>¡Listo para jugar!</p>
-
-</div>
-
-
-
-<div class="controls">
-<button onclick="prevSlide()">Anterior</button>
-<button onclick="nextSlide()">Siguiente</button>
-</div>
-
-
-<script>
-
-let currentSlide = 0;
-const slides = document.querySelectorAll(".slide");
-
-function showSlide(n){
-
-slides[currentSlide].classList.remove("active");
-
-currentSlide = (n + slides.length) % slides.length;
-
-slides[currentSlide].classList.add("active");
-
-}
-
-function nextSlide(){
-showSlide(currentSlide + 1);
-}
-
-function prevSlide(){
-showSlide(currentSlide - 1);
-}
-
-</script>
-
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tablero para registrar, analizar y descargar partidas de ajedrez." />
+    <title>Club de Ajedrez Cuervos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Club de Ajedrez Cuervos, inicio">
+        <img src="escudo.jpeg" alt="Escudo del Club de Ajedrez Cuervos" />
+        <span><strong>Club de Ajedrez Cuervos</strong><small>Tablero y análisis de partidas</small></span>
+      </a>
+      <div class="header-note"><span class="dot"></span> Sin guardado automático</div>
+    </header>
+    <main class="app-shell" id="inicio">
+      <section class="workbench" aria-label="Tablero de ajedrez">
+        <div class="toolbar" aria-label="Controles de partida">
+          <label class="button secondary" for="pgn-file">Cargar PGN</label>
+          <input id="pgn-file" type="file" accept=".pgn,text/plain" hidden />
+          <button id="new-game" class="secondary" type="button">Nueva partida</button>
+          <button id="flip-board" class="secondary" type="button">Girar tablero</button>
+          <button id="download-pgn" type="button">Descargar PGN</button>
+        </div>
+        <div class="board-area">
+          <div class="evaluation" aria-label="Evaluación de Stockfish"><div id="evaluation-fill"></div><span id="evaluation-label">0.00</span></div>
+          <div id="board" class="board" role="grid" aria-label="Tablero de ajedrez"></div>
+        </div>
+        <p id="game-status" class="game-status" aria-live="polite">Turno de las blancas. Selecciona una pieza y después su destino.</p>
+      </section>
+      <aside class="side-panel">
+        <section class="card moves-card">
+          <div class="section-title"><div><span class="eyebrow">PARTIDA ACTUAL</span><h1 id="game-title">Nueva partida</h1></div><span id="turn-badge" class="badge">Blancas</span></div>
+          <div class="navigation" aria-label="Navegación de jugadas">
+            <button id="first-move" class="icon-button" type="button" title="Ir al inicio" aria-label="Ir al inicio">|&lt;</button>
+            <button id="previous-move" class="icon-button" type="button" title="Jugadas anteriores" aria-label="Jugadas anteriores">&lt;</button>
+            <button id="next-move" class="icon-button" type="button" title="Jugadas siguientes" aria-label="Jugadas siguientes">&gt;</button>
+            <button id="last-move" class="icon-button" type="button" title="Ir al final" aria-label="Ir al final">&gt;|</button>
+            <span id="move-counter" class="move-counter">0 jugadas</span>
+          </div>
+          <ol id="move-list" class="move-list" aria-label="Lista de jugadas"></ol>
+        </section>
+        <section class="card engine-card">
+          <div class="section-title"><div><span class="eyebrow">STOCKFISH</span><h2>Análisis local</h2></div><span id="engine-status" class="engine-status">Listo</span></div>
+          <p class="hint">Calcula en este navegador; una evaluación positiva favorece a las blancas.</p>
+          <div class="engine-controls"><label>Profundidad <select id="engine-depth" aria-label="Profundidad de análisis"><option value="12">12</option><option value="15" selected>15</option><option value="18">18</option></select></label><button id="analyze" type="button">Analizar posición</button></div>
+          <div class="pv-box" aria-live="polite"><strong id="engine-eval">Evaluación: —</strong><p id="principal-variation">Haz clic en «Analizar posición» para obtener la mejor continuación.</p></div>
+        </section>
+        <section class="card pgn-card">
+          <div class="section-title"><div><span class="eyebrow">PGN</span><h2>Editor</h2></div><button id="toggle-editor" class="text-button" type="button">Abrir editor</button></div>
+          <div id="editor-content" class="editor-content" hidden>
+            <textarea id="pgn-editor" spellcheck="false" aria-label="Editor de PGN"></textarea>
+            <div class="editor-actions"><button id="apply-pgn" class="secondary" type="button">Ver en tablero</button><button id="copy-pgn" class="secondary" type="button">Copiar</button></div>
+            <p class="hint">Incluye encabezados como <code>[Event "Partida"]</code>, comentarios entre <code>{ llaves }</code> y variantes entre <code>( paréntesis )</code>.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <footer>Club de Ajedrez Cuervos · Las partidas permanecen en tu sesión hasta que descargues su PGN.</footer>
+    <dialog id="promotion-dialog"><form method="dialog"><p>Promoción de peón</p><div class="promotion-options"><button value="q">Dama</button><button value="r">Torre</button><button value="b">Alfil</button><button value="n">Caballo</button></div></form></dialog>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
