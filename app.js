@@ -4,7 +4,7 @@ const PIECES = { w: { p: '♙', n: '♘', b: '♗', r: '♖', q: '♕', k: '♔'
 const FILES = ['a','b','c','d','e','f','g','h'];
 // Stockfish.js usa este hash para indicarle al Worker anidado dónde está su WebAssembly.
 const STOCKFISH_URL = './vendor/stockfish-16.js#stockfish-nnue-16-single.wasm';
-const ids = ['board','game-status','turn-badge','move-list','move-counter','game-title','pgn-file','new-game','flip-board','download-pgn','first-move','previous-move','next-move','last-move','analyze','engine-depth','engine-status','engine-eval','principal-variation','evaluation-fill','evaluation-label','toggle-editor','editor-content','pgn-editor','apply-pgn','copy-pgn','promotion-dialog'];
+const ids = ['board','game-status','turn-badge','move-list','move-counter','game-title','pgn-file','new-game','flip-board','download-pgn','first-move','previous-move','next-move','last-move','analyze','engine-depth','engine-status','engine-eval','principal-variation','evaluation-fill','evaluation-label','toggle-editor','editor-content','pgn-editor','apply-pgn','copy-pgn','promotion-dialog','view-toggle'];
 const dom = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
 Object.assign(dom, {
   gameStatus: dom['game-status'], turnBadge: dom['turn-badge'], moveList: dom['move-list'],
@@ -15,7 +15,8 @@ Object.assign(dom, {
   engineEval: dom['engine-eval'], principalVariation: dom['principal-variation'],
   evaluationFill: dom['evaluation-fill'], evaluationLabel: dom['evaluation-label'],
   toggleEditor: dom['toggle-editor'], editorContent: dom['editor-content'], pgnEditor: dom['pgn-editor'],
-  applyPgn: dom['apply-pgn'], copyPgn: dom['copy-pgn'], promotionDialog: dom['promotion-dialog']
+  applyPgn: dom['apply-pgn'], copyPgn: dom['copy-pgn'], promotionDialog: dom['promotion-dialog'],
+  viewToggle: dom['view-toggle']
 });
 let game = new Chess(), history = [], cursor = 0, selectedSquare = null, flipped = false, engine = null, lastMove = null;
 
@@ -43,7 +44,13 @@ function render() {
     cell.className = 'square ' + (isLight ? 'light' : 'dark');
     cell.type = 'button'; cell.dataset.square = square; cell.setAttribute('role', 'gridcell');
     cell.setAttribute('aria-label', square + (piece ? ', ' + (piece.color === 'w' ? 'blanca ' : 'negra ') + piece.type : ', vacía'));
-    cell.textContent = piece ? PIECES[piece.color][piece.type] : '';
+    if (piece) {
+      const pieceGlyph = document.createElement('span');
+      pieceGlyph.className = 'piece ' + (piece.color === 'w' ? 'white-piece' : 'black-piece');
+      pieceGlyph.textContent = PIECES[piece.color][piece.type];
+      pieceGlyph.setAttribute('aria-hidden', 'true');
+      cell.append(pieceGlyph);
+    }
     if (selectedSquare === square) cell.classList.add('selected');
     if (lastMove && cursor === history.length && (lastMove.from === square || lastMove.to === square)) cell.classList.add('last-move');
     if (row === 7) { cell.classList.add('file-label'); cell.dataset.file = square[0]; }
@@ -145,5 +152,10 @@ dom.applyPgn.addEventListener('click', () => loadPgn(dom.pgnEditor.value, 'PGN e
 dom.copyPgn.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(dom.pgnEditor.value); dom.copyPgn.textContent = 'Copiado'; setTimeout(() => { dom.copyPgn.textContent = 'Copiar'; }, 1200); }
   catch { dom.gameStatus.textContent = 'No se pudo copiar. Selecciona el texto manualmente.'; }
+});
+dom.viewToggle.addEventListener('click', () => {
+  const isMobile = document.body.dataset.layout === 'mobile';
+  document.body.dataset.layout = isMobile ? 'desktop' : 'mobile';
+  dom.viewToggle.textContent = isMobile ? 'Usar versión móvil' : 'Usar versión PC';
 });
 render(); updateEditor();
